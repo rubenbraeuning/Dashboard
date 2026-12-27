@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mein Dashboard</title>
+<style>
+:root{color-scheme:dark;--line:rgba(255,255,255,.16);--mut:#b4b4bd;--blue:#0a84ff;--red:#ff6961;--green:#30d158;--orange:#ff9f0a;
+--glass:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));--shine:inset 0 1px 0 rgba(255,255,255,.25),0 8px 32px rgba(0,0,0,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:#17171c;color:#f5f5f7;font:17px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 5%,#1f2a40 0,transparent 45%),radial-gradient(circle at 95% 35%,#2a2236 0,transparent 42%),radial-gradient(circle at 35% 100%,#1a2c2d 0,transparent 45%)}
+main{max-width:1100px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+nav,#copybtn,.card,dialog{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shine);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+nav{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:5;display:flex;gap:4px;width:fit-content;max-width:100%;overflow-x:auto;margin:0 auto 24px;padding:5px;border-radius:99px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+input,select,textarea{width:100%;min-width:0;border-radius:14px}
+button{cursor:pointer;white-space:nowrap;touch-action:manipulation;transition:transform .15s}button:active{transform:scale(.96)}
+nav button{background:none;border-color:transparent}nav button.on{background:rgba(255,255,255,.2);box-shadow:var(--shine);font-weight:600}
+.pri{background:var(--blue);font-weight:600}
+h1{font-size:34px;margin:0 0 16px}h2{font-size:22px;margin:28px 0 12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{border-radius:28px;padding:20px;min-width:0}
+.scroll{max-height:60vh;overflow-y:auto;overscroll-behavior:contain}dialog{width:min(560px,92vw)}
+#copybtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:6;width:46px;height:46px;padding:0;display:grid;place-items:center;-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px)}nav{max-width:calc(100% - 92px)!important}
+.big{font-size:30px;font-weight:700}.mut{color:var(--mut);font-size:15px}.red{color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}.row>input,.row>select{flex:1 1 150px;width:auto}
+.task{display:flex;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line)}.task>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.check{width:28px;height:28px;min-height:28px;padding:0;flex:none;border:2px solid #8e8e93;background:none;border-radius:50%}
+.done .check{background:var(--green);border-color:var(--green)}.done b{text-decoration:line-through;color:var(--mut)}
+.small{font-size:14px;min-height:36px;padding:4px 12px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;cursor:pointer;display:block}
+dialog{color:inherit;border-radius:32px;padding:24px;max-width:min(560px,92vw)}dialog img{max-width:100%;max-height:70vh}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+select option{background:#222}
+nav{top:calc(12px + env(safe-area-inset-top))}#copybtn{width:56px;height:56px;border-radius:99px;-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}nav{max-width:calc(100% - 112px)!important}
+#copybtn{opacity:0;pointer-events:none;transform:translate(10px,-10px) scale(.7);transition:opacity .3s,transform .3s}#copybtn.show,#copybtn:focus-visible{opacity:1;pointer-events:auto;transform:none}@media (prefers-reduced-motion:reduce){#copybtn{transition:none}}
+#bellbtn{position:fixed;top:calc(12px + env(safe-area-inset-top));left:12px;z-index:6;width:56px;height:56px;padding:0;display:grid;place-items:center;background:var(--glass);box-shadow:var(--shine);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);opacity:0;pointer-events:none;transform:translate(-10px,-10px) scale(.7);transition:opacity .3s,transform .3s}#bellbtn.show,#bellbtn:focus-visible{opacity:1;pointer-events:auto;transform:none}@media (prefers-reduced-motion:reduce){#bellbtn{transition:none}}
+#copybtn svg{grid-area:1/1;transition:opacity .2s,transform .3s}#copybtn .tick{opacity:0;transform:scale(.4)}.tick path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s .15s}
+#copybtn{transition:opacity .3s,transform .3s,border-radius .35s,background-color .35s}
+#copybtn.ok{opacity:1;pointer-events:auto;transform:none;background:var(--green)}#copybtn.ok svg:not(.tick){opacity:0;transform:scale(.4)}#copybtn.ok .tick{opacity:1;transform:none}#copybtn.ok .tick path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){#copybtn,#copybtn svg,.tick path{transition:none!important}}
+.card.chess{display:flex;flex-direction:column;padding-bottom:0}.chess>.row{flex:1;justify-content:center;align-content:center;margin:0;padding:16px 0}
+</style></head><body><main>
+<button id="copybtn" data-a="copy" aria-label="Für Claude kopieren" title="Für Claude kopieren"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><svg class="tick" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 13l4 4L19 7"/></svg></button><button id="bellbtn" data-a="tab" data-i="4" aria-label="Benachrichtigungen" title="Benachrichtigungen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button><nav id="nav"></nav><div id="view"></div>
+<dialog id="dlg"><div id="dc"></div><form method="dialog" class="row"><button>Schließen</button></form></dialog>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`;
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const de=d=>d.split('-').reverse().join('.');
+const T=(t,d,h=1,desc='')=>({id:d+t,t,d,h,desc,c:'Schule',done:0});
+const start={tasks:[
+T('Berufspräsentation Herr Schill (Immobilienmakler)','2027-01-11',0),
+T('Französisch: Präsentation über die Französischen Revolutionen','2027-01-14'),
+T('Physik: 1. Schulaufgabe','2027-01-21'),
+T('Wirtschafts-News 18.01.–24.01.','2027-01-27'),
+T('Französisch: 2. Schulaufgabe','2027-02-26'),
+T('Chemie: 2. Schulaufgabe','2027-04-06'),
+T('Mathe: 2. Schulaufgabe','2027-04-09'),
+T('Physik: 2. Schulaufgabe','2027-06-03'),
+T('Französisch: 3. Schulaufgabe (mündlich)','2027-06-15'),
+T('Mathe: 3. Schulaufgabe','2027-06-25')],
+user:'Ruben_The_conqueror',rating:'',chess:{n:0,last:''},time:'08:00',sent:'',
+onshape:'https://cad.onshape.com/documents?resourceType=resourcecompanyowner&nodeId=6aea3c5e75dc30910c8ffe97',on:{n:0,last:0,day:''},projects:[]};
+let S=start;try{S={...start,...JSON.parse(localStorage.getItem('dash'))}}catch(e){}
+const save=()=>{try{localStorage.setItem('dash',JSON.stringify(S));return true}catch(e){alert('Speichern fehlgeschlagen: Der Speicher ist voll. Lösche ein paar Bilder.');return false}};
+const open_=()=>S.tasks.filter(t=>!t.done).sort((a,b)=>a.d.localeCompare(b.d));
+const streak=()=>S.chess.last>=ago(1)?S.chess.n:0;
+const left=()=>S.on.last+2592e5-Date.now();
+const onTxt=()=>left()>0?`${Math.floor(left()/864e5)} T ${Math.floor(left()/36e5)%24} Std`:'Nicht aktiv';
+const due=d=>{const n=Math.round((new Date(d)-new Date(iso()))/864e5);return n<0?'Überfällig':n==0?'Heute':n==1?'Morgen':`in ${n} Tagen`};
+
+const Q=[["Es irrt der Mensch, solang er strebt.", "Goethe", "1808", "Faust I, „Prolog im Himmel“"], ["Well done is better than well said.", "Benjamin Franklin", "1737", "Poor Richard’s Almanack"], ["Was du ererbt von deinen Vätern hast, erwirb es, um es zu besitzen.", "Goethe", "1808", "Faust I, Szene „Nacht“"], ["Lost time is never found again.", "Benjamin Franklin", "1748", "Poor Richard’s Almanack"], ["Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.", "Goethe", "1829", "Wilhelm Meisters Wanderjahre"], ["Nothing great was ever achieved without enthusiasm.", "Ralph Waldo Emerson", "1841", "Essay „Circles“"], ["Wer immer strebend sich bemüht, den können wir erlösen.", "Goethe", "1832", "Faust II"], ["Trust thyself: every heart vibrates to that iron string.", "Ralph Waldo Emerson", "1841", "Essay „Self-Reliance“"], ["Früh übt sich, was ein Meister werden will.", "Friedrich Schiller", "1804", "Wilhelm Tell"], ["Our life is frittered away by detail.", "Henry David Thoreau", "1854", "Walden"], ["Die Axt im Haus erspart den Zimmermann.", "Friedrich Schiller", "1804", "Wilhelm Tell"], ["Reading maketh a full man; conference a ready man; and writing an exact man.", "Francis Bacon", "1625", "Essay „Of Studies“"], ["Es wächst der Mensch mit seinen größern Zwecken.", "Friedrich Schiller", "1798", "Prolog zu Wallenstein"], ["We know what we are, but know not what we may be.", "William Shakespeare", "um 1600", "Hamlet"], ["Von der Stirne heiß rinnen muss der Schweiß, soll das Werk den Meister loben.", "Friedrich Schiller", "1799", "Das Lied von der Glocke"], ["There is nothing either good or bad, but thinking makes it so.", "William Shakespeare", "um 1600", "Hamlet"], ["Habe Mut, dich deines eigenen Verstandes zu bedienen!", "Immanuel Kant", "1784", "Aus „Was ist Aufklärung?“"], ["Our doubts are traitors, and make us lose the good we oft might win by fearing to attempt.", "William Shakespeare", "um 1604", "Measure for Measure"], ["Was mich nicht umbringt, macht mich stärker.", "Friedrich Nietzsche", "1889", "Götzen-Dämmerung"], ["A little learning is a dang’rous thing.", "Alexander Pope", "1711", "An Essay on Criticism"], ["Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.", "Ludwig Wittgenstein", "1921", "Tractatus logico-philosophicus"], ["Great works are performed not by strength, but by perseverance.", "Samuel Johnson", "1759", "Rasselas"], ["Kein Mensch muss müssen.", "Gotthold Ephraim Lessing", "1779", "Nathan der Weise"], ["It is not the critic who counts.", "Theodore Roosevelt", "1910", "Rede an der Sorbonne in Paris"], ["Wer nichts weiß, muss alles glauben.", "Marie von Ebner-Eschenbach", "1880", "Aphorismen"], ["The only thing we have to fear is fear itself.", "Franklin D. Roosevelt", "1933", "Erste Antrittsrede"], ["Also lautet ein Beschluss: Dass der Mensch was lernen muss.", "Wilhelm Busch", "1865", "Max und Moritz, vierter Streich"], ["We choose to go to the moon.", "John F. Kennedy", "1962", "Rede an der Rice University"], ["Ich kann freilich nicht sagen, ob es besser werden wird, wenn es anders wird; aber so viel kann ich sagen, es muss anders werden, wenn es gut werden soll.", "Georg Christoph Lichtenberg", "1790er", "Sudelbücher"], ["Genius is one percent inspiration and ninety-nine percent perspiration.", "Thomas Edison", "um 1900", "In mehreren Fassungen überliefert"], ["Design is not just what it looks like and feels like. Design is how it works.", "Steve Jobs", "2003", "Interview im New York Times Magazine"], ["The best way to predict the future is to invent it.", "Alan Kay", "1971", "Umfeld von Xerox PARC"], ["Have nothing in your houses that you do not know to be useful, or believe to be beautiful.", "William Morris", "1880", "Vortrag „The Beauty of Life“"], ["Form ever follows function.", "Louis Sullivan", "1896", "Essay über das Hochhaus"]];
+const qi=()=>Math.floor(Date.parse(iso(new Date(Date.now()-7*36e5)))/864e5)%Q.length;
+let tab=0,search='';
+
+const taskHTML=t=>`<div class="task ${t.done?'done':''}"><button class="check" data-a="done" data-id="${esc(t.id)}" aria-label="Abhaken"></button><div><b class="${t.h?'red':''}">${t.h?'!!! ':''}${esc(t.t)}</b><br><span class="mut">${de(t.d)}, ${t.done?'erledigt':due(t.d)} (${esc(t.c)}) ${esc(t.desc)}</span><div class="row"><button class="small" data-a="ics" data-id="${esc(t.id)}">Als Kalendertermin exportieren</button><button class="small" data-a="del" data-id="${esc(t.id)}">Löschen</button></div></div></div>`;
+const list=()=>S.tasks.filter(t=>(t.t+t.desc+t.c).toLowerCase().includes(search)).sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d)).map(taskHTML).join('')||'<p class="mut">Keine Aufgaben gefunden.</p>';
+const onCard=()=>`<div class="card"><div class="mut">Onshape Streak</div><div class="big" style="color:var(--orange)">${left()>0?'🔥 '+S.on.n:''} ${onTxt()}</div><div class="row"><button class="pri" data-a="onshape">Onshape öffnen</button></div></div>`;
+let chessState='';
+const chessCard=()=>`<div class="card chess"><div class="mut">Schach-Streak</div><div class="big">🔥 ${streak()} Tage in Folge</div>${chessState?`<div class="mut">${chessState}</div>`:''}<div class="row"><button class="pri" data-a="played" ${S.chess.last==iso()?'disabled':''}>${S.chess.last==iso()?'Heute bestätigt ✓':'Heute gespielt'}</button></div></div>`;
+
+const addForm=`<h2 style="margin-top:0">Neues Ereignis</h2><form id="add" ><input name="t" placeholder="Titel" required><div class="row"><textarea name="desc" placeholder="Beschreibung"></textarea></div><div class="row"><input type="date" name="d" required><select name="c"><option>Schule<option>Business<option>3D-Druck<option>Schach</select><select name="h"><option value="0">Normal<option value="1">Hoch</select></div><div class="row"><button class="pri">Aufgabe speichern</button></div></form>`;
+const views=[
+['Übersicht',()=>{const n=open_()[0],q=Q[qi()];return `<div class="grid"><div class="card"><div class="mut">Nächste Aufgabe</div>${n?`<div class="big">${due(n.d)}</div><div class="${n.h?'red':''}">${n.h?'!!! ':''}${esc(n.t)}</div><div class="mut">${de(n.d)}</div>`:'<div class="big">Alles erledigt</div>'}</div>${chessCard()}${onCard()}<div class="card"><button data-a="quote" style="white-space:normal;text-align:left;width:100%;border-radius:18px;padding:14px 16px">„${q[0]}“<br><span class="mut">${q[1]}</span></button></div></div><div class="row" style="justify-content:space-between;margin:24px 0 12px"><h2 style="margin:0">Als Nächstes</h2><button class="pri" data-a="new">+ Neues Ereignis</button></div><div class="card scroll">${open_().map(taskHTML).join('')}</div>`}],
+['Schule',()=>`<div class="row"><input id="search" placeholder="Aufgaben suchen" value="${esc(search)}"><button class="pri" data-a="new">+ Neues Ereignis</button></div><div class="card scroll" style="margin-top:12px"><div id="list">${list()}</div></div>`],
+['Schach',()=>`<div class="grid">${chessCard()}<div class="card"><div class="mut">Chess.com-Wertungen</div><div class="row"><input id="user" value="${esc(S.user)}" aria-label="Benutzername"><button data-a="load">Aktualisieren</button></div><p id="stats">${esc(S.rating)||'Noch nicht geladen.'}</p><div class="row"><input id="manual" placeholder="Manuell, z. B. Rapid 1200"><button data-a="manual">Speichern</button></div></div></div>`],
+['3D-Druck',()=>`<div class="grid">${onCard()}<div class="card"><div class="mut">Onshape-Link</div><div class="row"><input id="onurl" value="${esc(S.onshape)}"><button data-a="seturl">Speichern</button></div></div></div><h2>Moodboards</h2><form id="proj" class="row"><input name="n" placeholder="Projektname" required><button class="pri">Projekt anlegen</button></form>${S.projects.map((p,i)=>`<div class="card" style="margin-top:12px"><b>${esc(p.n)}</b><div class="imgs">${p.img.map((s,j)=>`<div><img src="${esc(s)}" data-a="zoom" alt="Moodboard-Bild"><button class="small" data-a="rmimg" data-i="${i}" data-j="${j}">Entfernen</button></div>`).join('')}</div><label class="mut">Bilder hinzufügen<input type="file" accept="image/*" multiple data-i="${i}"></label><div class="row"><input id="l${i}" value="${esc(p.link)}" placeholder="Obsidian-Link (obsidian://…)"><button data-a="link" data-i="${i}">Link speichern</button><button data-a="go" data-i="${i}">In Obsidian öffnen</button></div><div class="row"><button class="small" data-a="rmproj" data-i="${i}">Projekt löschen</button></div></div>`).join('')||''}`]];
+views.push(['Benachrichtigungen',()=>`<div class="card"><div class="row"><button data-a="notify">Benachrichtigungen aktivieren</button><input type="time" id="time" value="${esc(S.time)}"></div><div class="row"><button data-a="all">Alle offenen als Kalendertermine exportieren</button></div></div>`]);
+
+let shown=0;
+function render(){const y=shown==tab?$('.scroll')?.scrollTop||0:0;shown=tab;$('#nav').innerHTML=views.slice(0,4).map((v,i)=>`<button data-a="tab" data-i="${i}" class="${i==tab?'on':''}">${v[0]}</button>`).join('');$('#view').innerHTML=`<h1>${views[tab][0]}</h1>`+views[tab][1]();if($('.scroll'))$('.scroll').scrollTop=y}
+const show=h=>{$('#dc').innerHTML=h;$('#dlg').showModal()};
+function ics(tasks){
+const x=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+const body=tasks.map(t=>{const e=new Date(t.d+'T12:00');e.setDate(e.getDate()+1);const title=x((t.h?'!!! ':'')+t.t);return ['BEGIN:VEVENT','UID:'+encodeURIComponent(t.id)+'@dashboard','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+t.d.replace(/-/g,''),'DTEND;VALUE=DATE:'+iso(e).replace(/-/g,''),'SUMMARY:'+title,'DESCRIPTION:'+x(t.desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:PT8H','END:VALARM','END:VEVENT'].join('\r\n')});
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dashboard//DE',...body,'END:VCALENDAR'].join('\r\n')],{type:'text/calendar'}));a.download='aufgaben.ics';a.click()}
+function notify(){
+if(!window.Notification||Notification.permission!='granted')return;
+const t=open_().filter(t=>t.d==iso());if(t.length)new Notification('Heute fällig',{body:t.map(t=>(t.h?'!!! ':'')+t.t).join('\n'),tag:'today'})}
+let timer;
+function done(){const b=$('#copybtn');b.classList.add('ok');b.setAttribute('aria-label','Kopiert');clearTimeout(timer);timer=setTimeout(()=>{b.classList.remove('ok');b.setAttribute('aria-label','Für Claude kopieren')},1800)}
+function copy(){
+const text=['Meine offenen Aufgaben (Stand '+de(iso())+'):',...open_().map(t=>`- ${de(t.d)}: ${t.h?'!!! ':''}${t.t} (${t.c})${t.desc?' | '+t.desc:''}`),'','Schach-Streak: '+streak()+' Tage in Folge','Onshape Streak: '+(left()>0?S.on.n+', läuft ab in '+onTxt():'nicht aktiv'),'','Meine Projekte:',...S.projects.map(p=>`- ${p.n}: ${p.img.length} Bilder${p.link?', Link: '+p.link:''}`)].join('\n');
+const manual=()=>show(`<p>Bitte alles markieren und kopieren:</p><textarea rows="12">${esc(text)}</textarea>`);
+if(!navigator.clipboard)return manual();
+navigator.clipboard.writeText(text).then(done,manual)}
+async function syncStreak(){
+try{const days=new Set(),base=`https://api.chess.com/pub/player/${encodeURIComponent(S.user.toLowerCase())}/games/`,now=new Date();
+let n=0,last='',k=ago(0);
+for(let m=0;m<36;m++){
+const d=new Date(now.getFullYear(),now.getMonth()-m,1),r=await fetch(base+iso(d).slice(0,7).replace('-','/'));if(!r.ok){if(m)break;throw 0}
+for(const g of (await r.json()).games)days.add(iso(new Date(g.end_time*1000)));
+if(!m&&!days.has(k)){k=ago(1)}
+let i=Math.round((new Date(ago(0))-new Date(k))/864e5);
+while(days.has(ago(i))){if(!n)last=ago(i);n++;i++}
+k=ago(i);
+if(k>=iso(d))break}
+if(!(S.chess.last>last&&S.chess.last>=ago(1))){S.chess={n,last};save()}
+chessState='Chess.com abgeglichen um '+new Date().toTimeString().slice(0,5);render()
+}catch(e){chessState='Chess.com nicht erreichbar';render()}}
+async function load(){
+S.user=$('#user').value.trim();save();$('#stats').textContent='Lädt…';
+try{const r=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(S.user.toLowerCase())}/stats`);if(!r.ok)throw 0;const j=await r.json();
+S.rating=[['chess_rapid','Rapid'],['chess_blitz','Blitz'],['chess_bullet','Bullet'],['chess_daily','Daily']].filter(k=>j[k[0]]?.last).map(k=>`${k[1]}: ${j[k[0]].last.rating}`).join(', ')||'Keine Wertungen gefunden.';save();render()}
+catch(e){$('#stats').textContent='Abruf nicht möglich. Prüfe Name und Internet oder trage die Wertung unten ein.'}}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-a]');if(!b)return;const{a,id,i,j}=b.dataset,t=S.tasks.find(t=>t.id===id),p=S.projects[i];
+if(a=='new')return show(addForm);
+if(a=='copy')return copy();
+if(a=='tab')tab=+i;
+if(a=='done')t.done=t.done?0:1;
+if(a=='del'){if(!confirm('Aufgabe löschen?'))return;S.tasks=S.tasks.filter(x=>x!==t)}
+if(a=='ics')return ics([t]);if(a=='all')return ics(open_());
+if(a=='played'){S.chess={n:streak()+1,last:iso()}}
+if(a=='onshape'){if(!/^https:\/\//.test(S.onshape))return alert('Bitte einen https-Link speichern.');window.open(S.onshape,'_blank','noopener');const d=iso();S.on={n:left()>0?S.on.n+(S.on.day!=d):1,last:Date.now(),day:d}}
+if(a=='quote'){const q=Q[qi()];return show(`<p>„${q[0]}“</p><b>${q[1]}</b><p class="mut">${q[2]}</p><p>${q[3]}</p>`)}
+if(a=='zoom')return show(`<img src="${b.src}" alt="">`);
+if(a=='notify'){if(!window.Notification)return alert('Dieser Browser unterstützt keine Benachrichtigungen.');return Notification.requestPermission().then(r=>{if(r=='granted'){new Notification('Benachrichtigungen sind aktiv');notify()}else alert('Nicht erlaubt. Ändere das in den Browser-Einstellungen.')})}
+if(a=='load'){load().then(syncStreak);return}
+if(a=='manual')S.rating=$('#manual').value;
+if(a=='seturl')S.onshape=$('#onurl').value.trim();
+if(a=='link')p.link=$('#l'+i).value.trim();
+if(a=='go'){const u=$('#l'+i).value.trim();if(!/^(obsidian|https):\/\//i.test(u))return alert('Der Link muss mit obsidian:// oder https:// beginnen.');p.link=u;save();location.href=u;return}
+if(a=='rmimg')p.img.splice(j,1);
+if(a=='rmproj'){if(!confirm('Projekt mit Bildern löschen?'))return;S.projects.splice(i,1)}
+save();render()});
+document.addEventListener('submit',e=>{
+const f=e.target;if(f.method=='dialog')return;e.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(f.id=='add')S.tasks.push({...d,h:+d.h,id:String(Date.now()),done:0});
+if($('#dlg').open)$('#dlg').close();
+if(f.id=='proj')S.projects.push({n:d.n,img:[],link:''});
+save();render()});
+document.addEventListener('input',e=>{if(e.target.id=='search'){search=e.target.value.toLowerCase();$('#list').innerHTML=list()}});
+document.addEventListener('change',async e=>{const el=e.target;
+if(el.id=='time'){S.time=el.value;S.sent='';save()}
+if(el.type=='file'){const p=S.projects[el.dataset.i];for(const f of el.files){try{const m=await createImageBitmap(f),k=Math.min(1,900/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*k;c.height=m.height*k;c.getContext('2d').drawImage(m,0,0,c.width,c.height);p.img.push(c.toDataURL('image/jpeg',.7));if(!save()){p.img.pop();break}}catch(x){alert('Bild konnte nicht gelesen werden: '+f.name)}}render()}});
+setInterval(()=>{const now=new Date().toTimeString().slice(0,5);if(now>=S.time&&S.sent!=iso()&&window.Notification?.permission=='granted'){S.sent=iso();save();notify()}},30000);
+setInterval(()=>{if(tab==0&&!$('#dlg').open)render()},60000);
+const corner=e=>{$('#copybtn').classList.toggle('show',e.clientX>innerWidth-150&&e.clientY<130);$('#bellbtn').classList.toggle('show',e.clientX<150&&e.clientY<130)};
+document.addEventListener('pointermove',corner);
+document.addEventListener('pointerdown',corner);
+render();notify();syncStreak();
+</script></body></html>
